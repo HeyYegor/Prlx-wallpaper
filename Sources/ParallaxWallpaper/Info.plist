@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>local.parallaxwallpaper</string>
+    <key>CFBundleName</key>
+    <string>ParallaxWallpaper</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Used on-device to move the wallpaper with your head. Nothing is saved or sent.</string>
+    <key>LSUIElement</key>
+    <true/>
+</dict>
+</plist>
