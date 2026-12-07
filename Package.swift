@@ -1,5 +1,9 @@
 // swift-tools-version:5.9
 import PackageDescription
+import Foundation
+
+// Absolute path so the linker finds Info.plist no matter where Xcode builds from.
+let packageDir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().path
 
 let package = Package(
     name: "ParallaxWallpaper",
@@ -18,7 +22,7 @@ let package = Package(
                     "-Xlinker", "-sectcreate",
                     "-Xlinker", "__TEXT",
                     "-Xlinker", "__info_plist",
-                    "-Xlinker", "Sources/ParallaxWallpaper/Info.plist"
+                    "-Xlinker", "\(packageDir)/Sources/ParallaxWallpaper/Info.plist"
                 ])
             ]
         ),

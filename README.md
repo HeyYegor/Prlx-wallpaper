@@ -21,4 +21,4 @@ as your desktop wallpaper. Your laptop camera tracks your head, so the scene mov
 - External monitors: the camera is not centered on them, so the geometry is approximate.
 - Gaze from a webcam is rough; it only nudges the lamp.
 - If Xcode reports a missing camera usage description, make sure the Info.plist linker flag in
-  `Package.swift` resolves (it expects the package root as working directory).
+  `Package.swift` resolves.
