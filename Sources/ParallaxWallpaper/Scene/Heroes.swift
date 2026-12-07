@@ -60,7 +60,7 @@ private func wheelNode(radius r: CGFloat, width w: CGFloat, rimColor: NSColor? =
     tireGeo.materials = [Mat.rubber()]
     let tire = SCNNode(geometry: tireGeo)
     tire.eulerAngles.x = .pi / 2
-    tire.scale = SCNVector3(1, 1, w / (r * 0.56)) // squash/stretch the tire width along the axle
+    tire.scale = SCNVector3(1, w / (r * 0.56), 1) // torus axis is local y: scale it to set the tire width
     spin.addChildNode(tire)
 
     let rimMat = rimColor.map { Mat.paint($0) } ?? Mat.chrome()
