@@ -10,8 +10,8 @@ as your desktop wallpaper. Your laptop camera tracks your head, so the scene mov
 4. **Settings…** lets you pick the screen you sit in front of and your viewing distance.
 
 ## Customize
-- Big word: `Sources/ParallaxWallpaper/Config.swift` (`headline`).
-- Scene: `Sources/ParallaxWallpaper/Scene/`.
+- Everything (design, character, clock, big word, font, colour, brightness, motion strength) is in the menu bar eye icon → Settings…
+- Scene code: `Sources/ParallaxWallpaper/Scene/`.
 
 ## Tests
 `swift test` runs the unit tests for the core math (filter, head pose, projection, calibration).

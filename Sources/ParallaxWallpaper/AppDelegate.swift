@@ -10,9 +10,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let statusLine = NSMenuItem(title: TrackerStatus.off.label, action: nil, keyEquivalent: "")
     private var settings: SettingsWindowController?
     private var calibration = Calibration.load()
+    private var appearance = Appearance.load()
+    private var applyWork: DispatchWorkItem?
     private let enabledKey = "cameraEnabled"
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        calibration.viewingDistanceCM = 60 // no longer user-facing; motion no longer depends on it
         clampCalibration()
         store.calibration = calibration
         tracker.calibration = calibration
@@ -59,12 +62,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func openSettings() {
         if settings == nil {
-            settings = SettingsWindowController(calibration: calibration) { [weak self] c in
+            settings = SettingsWindowController(calibration: calibration, appearance: appearance) { [weak self] c, a in
                 guard let self = self else { return }
                 self.calibration = c
                 c.save()
                 self.store.calibration = c
                 self.tracker.calibration = c
+                if a != self.appearance {
+                    self.appearance = a
+                    a.save()
+                    self.scheduleAppearanceApply()
+                }
             }
         }
         settings?.show()
@@ -74,6 +82,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         clampCalibration()
         rebuildWindows()
         settings?.refresh()
+    }
+
+    /// Debounced so dragging sliders or typing doesn't rebuild the scene on every tick.
+    private func scheduleAppearanceApply() {
+        applyWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            guard let self = self else { return }
+            self.controllers.forEach { $0.apply(appearance: self.appearance) }
+        }
+        applyWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25, execute: work)
     }
 
     private func clampCalibration() {
@@ -86,6 +105,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func rebuildWindows() {
         controllers.forEach { $0.close() }
-        controllers = NSScreen.screens.map { WallpaperWindowController(screen: $0, store: store) }
+        controllers = NSScreen.screens.map { WallpaperWindowController(screen: $0, store: store, appearance: appearance) }
     }
 }
