@@ -80,7 +80,11 @@ final class WallpaperWindowController: NSObject, SCNSceneRendererDelegate {
         lastTime = time
         let cal = store.calibration
         let live = store.pose
-        let target = live ?? idlePose(at: time, calibration: cal)
+        var target = live ?? idlePose(at: time, calibration: cal)
+        if live != nil {
+            target.x = max(-45, min(45, target.x * cal.motionGain))
+            target.y = max(-30, min(30, target.y * cal.motionGain))
+        }
         let speed = live != nil ? 12.0 : 2.5
         let k = 1 - exp(-dt * speed)
         let current = (blended ?? target).lerp(to: target, t: k)
@@ -98,8 +102,8 @@ final class WallpaperWindowController: NSObject, SCNSceneRendererDelegate {
             m41: 0, m42: 0, m43: CGFloat(-2 * f.far * f.near / (f.far - f.near)), m44: 0)
 
         // Lamp looks toward the head position, nudged by gaze.
-        let lx = max(-1, min(1, current.x / 20 + current.gazeX * 0.5))
-        let ly = max(-1, min(1, current.y / 15 + current.gazeY * 0.5))
+        let lx = max(-1, min(1, current.x / 40 + current.gazeX * 0.5))
+        let ly = max(-1, min(1, current.y / 30 + current.gazeY * 0.5))
         wallpaper.lookAt(gazeX: lx, gazeY: ly)
 
         if time - lastClockCheck > 1 {

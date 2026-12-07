@@ -8,7 +8,7 @@ final class CarNode: SCNNode {
 
         let red = SCNMaterial()
         red.lightingModel = .physicallyBased
-        red.diffuse.contents = NSColor(calibratedRed: 0.86, green: 0.07, blue: 0.08, alpha: 1)
+        red.diffuse.contents = NSColor(calibratedRed: 0.95, green: 0.04, blue: 0.05, alpha: 1)
         red.metalness.contents = 0.35
         red.roughness.contents = 0.25
 

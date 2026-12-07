@@ -3,10 +3,13 @@ import Foundation
 public struct Calibration: Codable, Equatable {
     public var screenIndex: Int
     public var viewingDistanceCM: Double
+    /// Multiplier on head movement so small movements give a big effect.
+    public var motionGain: Double
 
-    public init(screenIndex: Int = 0, viewingDistanceCM: Double = 60) {
+    public init(screenIndex: Int = 0, viewingDistanceCM: Double = 60, motionGain: Double = 2.5) {
         self.screenIndex = screenIndex
         self.viewingDistanceCM = viewingDistanceCM
+        self.motionGain = motionGain
     }
 
     public static let `default` = Calibration()
@@ -19,6 +22,7 @@ public struct Calibration: Codable, Equatable {
         }
         c.viewingDistanceCM = min(150, max(25, c.viewingDistanceCM))
         c.screenIndex = max(0, c.screenIndex)
+        c.motionGain = min(6, max(1, c.motionGain))
         return c
     }
 

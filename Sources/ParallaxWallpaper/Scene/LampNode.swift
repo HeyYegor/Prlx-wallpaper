@@ -56,11 +56,11 @@ final class LampNode: SCNNode {
         headPivot.addChildNode(bulb)
 
         // Idle hop
-        let up = SCNAction.moveBy(x: 0, y: 2.0, z: 0, duration: 0.25)
+        let up = SCNAction.moveBy(x: 0, y: 0.7, z: 0, duration: 0.2)
         up.timingMode = .easeOut
-        let down = SCNAction.moveBy(x: 0, y: -2.0, z: 0, duration: 0.25)
+        let down = SCNAction.moveBy(x: 0, y: -0.7, z: 0, duration: 0.2)
         down.timingMode = .easeIn
-        runAction(.repeatForever(.sequence([.wait(duration: 2.5), up, down, up, down])))
+        runAction(.repeatForever(.sequence([.wait(duration: 4), up, down])))
     }
 
     required init?(coder: NSCoder) { fatalError("not supported") }

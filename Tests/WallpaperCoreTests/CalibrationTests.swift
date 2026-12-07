@@ -14,6 +14,15 @@ final class CalibrationTests: XCTestCase {
         XCTAssertEqual(Calibration.default.screenIndex, 0)
     }
 
+    func testDefaultGainIs2point5AndClamps() {
+        XCTAssertEqual(Calibration.default.motionGain, 2.5)
+        let d = freshDefaults()
+        Calibration(screenIndex: 0, viewingDistanceCM: 60, motionGain: 99).save(to: d)
+        XCTAssertEqual(Calibration.load(from: d).motionGain, 6)
+        Calibration(screenIndex: 0, viewingDistanceCM: 60, motionGain: 0).save(to: d)
+        XCTAssertEqual(Calibration.load(from: d).motionGain, 1)
+    }
+
     func testRoundTripThroughUserDefaults() {
         let d = freshDefaults()
         let c = Calibration(screenIndex: 1, viewingDistanceCM: 80)

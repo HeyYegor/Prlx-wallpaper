@@ -35,7 +35,9 @@ public func headPose(faceCenterX: Double,
     let halfTan = tan(cameraFOVDegrees * Double.pi / 180 / 2)
     let w = max(faceWidth, 0.02)
     let estimated = realFaceWidthCM / (2 * halfTan * w)
-    let z = min(calibration.viewingDistanceCM * 2, max(calibration.viewingDistanceCM * 0.5, estimated))
+    // Geometric mean of the noisy estimate and the calibrated distance: stable, still monotonic.
+    let blended = (estimated * calibration.viewingDistanceCM).squareRoot()
+    let z = min(calibration.viewingDistanceCM * 2, max(calibration.viewingDistanceCM * 0.5, blended))
     let nx = (faceCenterX - 0.5) * 2
     let ny = (faceCenterY - 0.5) * 2
     let x = nx * z * halfTan
