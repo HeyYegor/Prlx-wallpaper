@@ -228,9 +228,9 @@ final class RetroCar: HeroNode {
     required init?(coder: NSCoder) { fatalError("not supported") }
     override func startIdle() {
         bounceIdle(content, amount: 0.18, period: 0.5)
-        let squash = SCNAction.scaleX(to: 1.02, y: 0.97, z: 1.02, duration: 1.4)
+        let squash = SCNAction.scaleXYZ(1.02, 0.97, 1.02, duration: 1.4)
         squash.timingMode = .easeInEaseOut
-        let back = SCNAction.scaleX(to: 1, y: 1, z: 1, duration: 1.4)
+        let back = SCNAction.scaleXYZ(1, 1, 1, duration: 1.4)
         back.timingMode = .easeInEaseOut
         content.runAction(.repeatForever(.sequence([squash, back])))
     }
@@ -404,9 +404,9 @@ final class MouseHero: HeroNode {
 
     override func startIdle() {
         // Breathing
-        let inhale = SCNAction.scaleX(to: 1, y: 1.03, z: 1, duration: 1.2)
+        let inhale = SCNAction.scaleXYZ(1, 1.03, 1, duration: 1.2)
         inhale.timingMode = .easeInEaseOut
-        let exhale = SCNAction.scaleX(to: 1, y: 1, z: 1, duration: 1.2)
+        let exhale = SCNAction.scaleXYZ(1, 1, 1, duration: 1.2)
         exhale.timingMode = .easeInEaseOut
         content.runAction(.repeatForever(.sequence([inhale, exhale])))
 
@@ -417,8 +417,8 @@ final class MouseHero: HeroNode {
         tail.runAction(.repeatForever(.sequence([l, r])))
 
         // Blink
-        let close = SCNAction.scaleX(to: 1, y: 0.08, z: 1, duration: 0.07)
-        let open = SCNAction.scaleX(to: 1, y: 1, z: 1, duration: 0.1)
+        let close = SCNAction.scaleXYZ(1, 0.08, 1, duration: 0.07)
+        let open = SCNAction.scaleXYZ(1, 1, 1, duration: 0.1)
         eyes.runAction(.repeatForever(.sequence([.wait(duration: 3.2), close, open, .wait(duration: 0.4), close, open])))
 
         // Ear flicks (alternating)

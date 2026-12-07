@@ -92,3 +92,20 @@ extension RGB {
     }
     var nsColor: NSColor { NSColor(calibratedRed: CGFloat(r), green: CGFloat(g), blue: CGFloat(b), alpha: 1) }
 }
+
+extension SCNAction {
+    /// Animates a node's scale to (x, y, z) from wherever it is when the action starts.
+    /// (SceneKit only offers uniform `scale(to:)`, so this interpolates by hand.)
+    static func scaleXYZ(_ x: CGFloat, _ y: CGFloat, _ z: CGFloat, duration: TimeInterval) -> SCNAction {
+        var start: SCNVector3?
+        return SCNAction.customAction(duration: duration) { node, elapsed in
+            let from = start ?? node.scale
+            start = from
+            let k = duration > 0 ? min(1, CGFloat(elapsed) / CGFloat(duration)) : 1
+            node.scale = SCNVector3(from.x + (x - from.x) * k,
+                                    from.y + (y - from.y) * k,
+                                    from.z + (z - from.z) * k)
+            if k >= 1 { start = nil }
+        }
+    }
+}

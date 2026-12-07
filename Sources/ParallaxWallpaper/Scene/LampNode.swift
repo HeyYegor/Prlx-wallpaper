@@ -106,10 +106,10 @@ final class LampNode: SCNNode {
         let turn = SCNAction.rotateTo(x: 0, y: heading, z: 0, duration: 0.35, usesShortestUnitArc: true)
         turn.timingMode = .easeInEaseOut
 
-        let crouch = SCNAction.scaleX(to: 1.1, y: 0.78, z: 1.1, duration: 0.16)
-        let stretch = SCNAction.scaleX(to: 0.92, y: 1.2, z: 0.92, duration: 0.2)
-        let land = SCNAction.scaleX(to: 1.12, y: 0.8, z: 1.12, duration: 0.1)
-        let settle = SCNAction.scaleX(to: 1, y: 1, z: 1, duration: 0.25)
+        let crouch = SCNAction.scaleXYZ(1.1, 0.78, 1.1, duration: 0.16)
+        let stretch = SCNAction.scaleXYZ(0.92, 1.2, 0.92, duration: 0.2)
+        let land = SCNAction.scaleXYZ(1.12, 0.8, 1.12, duration: 0.1)
+        let settle = SCNAction.scaleXYZ(1, 1, 1, duration: 0.25)
         settle.timingMode = .easeOut
 
         let height: CGFloat = 3.4
