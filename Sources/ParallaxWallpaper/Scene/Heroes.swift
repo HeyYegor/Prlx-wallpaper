@@ -29,7 +29,6 @@ enum HeroFactory {
 private func shapeNode(_ path: NSBezierPath, depth: CGFloat, chamfer: CGFloat, _ mat: SCNMaterial) -> SCNNode {
     let shape = SCNShape(path: path, extrusionDepth: depth)
     shape.chamferRadius = chamfer
-    shape.flatness = 0.02
     shape.materials = [mat]
     let n = SCNNode(geometry: shape)
     let (lo, hi) = n.boundingBox
